@@ -1,0 +1,187 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+}
+
+@if (User.Identity.IsAuthenticated)
+{
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card-dashboard p-5 border-0" style="background: white; position: relative; overflow: hidden;">
+                <div style="position: absolute; top: -20px; right: -20px; font-size: 10rem; color: rgba(16, 185, 129, 0.03); transform: rotate(-15deg);">
+                    <i class="fas fa-rocket"></i>
+                </div>
+
+                <div class="row align-items-center">
+                    <div class="col-lg-8">
+                        <h1 class="display-5 fw-800 text-dark mb-2">Welcome back, <span class="text-success">@User.Identity.Name!</span></h1>
+                        <p class="lead text-muted mb-0">You have full administrative access to the FutureTech Student Management portal.</p>
+                    </div>
+
+                    <div class="col-lg-4 text-lg-end mt-4 mt-lg-0">
+                        <div class="status-indicator d-inline-flex align-items-center bg-white border px-3 py-2 rounded-4 shadow-sm">
+                            <div class="pulse-container me-3">
+                                <div class="pulse-dot"></div>
+                            </div>
+                            <div class="text-start">
+                                <div class="fw-bold text-dark" style="font-size: 0.75rem; line-height: 1;">SYSTEM ACTIVE</div>
+                                <small class="text-muted font-monospace" style="font-size: 0.65rem;">CORE v2.0.4</small>
+                            </div>
+                            <i class="fas fa-shield-check text-success ms-3 fa-lg"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card-dashboard p-4 h-100 bg-white">
+                <div class="d-flex align-items-start justify-content-between mb-4">
+                    <div class="bg-primary-subtle p-3 rounded-4" style="background: rgba(15, 23, 42, 0.05);">
+                        <i class="fas fa-users-gear fa-2x text-dark"></i>
+                    </div>
+                </div>
+                <h5 class="fw-bold text-dark">View All Students</h5>
+                <p class="text-muted small mb-4">Centralized access to all student profiles, academic history, and contact information.</p>
+                <hr class="opacity-10 mb-4">
+                <a asp-controller="Student" asp-action="Index" class="btn btn-custom-primary w-100">
+                    <span>View Students</span>
+                    <i class="fas fa-arrow-right ms-2 small"></i>
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card-dashboard p-4 h-100 bg-white">
+                <div class="d-flex align-items-start justify-content-between mb-4">
+                    <div class="bg-success-subtle p-3 rounded-4" style="background: rgba(16, 185, 129, 0.1);">
+                        <i class="fas fa-user-plus fa-2x text-success"></i>
+                    </div>
+                </div>
+                <h5 class="fw-bold text-dark">Student Enrollment</h5>
+                <p class="text-muted small mb-4">Register new students into the system. Supports profile uploads and initial documentation.</p>
+                <hr class="opacity-10 mb-4">
+                <a asp-controller="Student" asp-action="Create" class="btn btn-outline-secondary w-100 border-2">
+                    <i class="fas fa-plus me-2"></i>New Enrollment
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card-dashboard p-4 h-100 bg-white">
+                <div class="d-flex align-items-start justify-content-between mb-4">
+                    <div class="bg-info-subtle p-3 rounded-4" style="background: rgba(14, 165, 233, 0.1);">
+                        <i class="fas fa-server fa-2x text-info"></i>
+                    </div>
+                </div>
+                <h5 class="fw-bold text-dark">System Infrastructure</h5>
+                <p class="text-muted small mb-3">Monitoring data integrity and encrypted storage performance.</p>
+
+                <div class="space-y-2">
+                    <div class="d-flex align-items-center justify-content-between mb-2">
+                        <span class="text-muted x-small font-monospace">DATA ENCRYPTION</span>
+                        <span class="text-success fw-bold small">ACTIVE</span>
+                    </div>
+                    <div class="progress mb-3" style="height: 6px;">
+                        <div class="progress-bar bg-success" role="progressbar" style="width: 100%"></div>
+                    </div>
+                    <div class="d-flex align-items-center gap-2 text-muted small">
+                        <i class="fas fa-check-circle text-success"></i>
+                        <span>End-to-End Security SSL</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <div class="container text-center py-5">
+        <div class="card-dashboard bg-white p-5 shadow-sm mx-auto" style="max-width: 600px;">
+            <div class="brand-icon-box mx-auto mb-4" style="width: 80px; height: 80px;">
+                <i class="fas fa-terminal text-white fa-2x"></i>
+            </div>
+            <h1 class="display-6 fw-800 text-dark">FutureTech Portal</h1>
+            <p class="text-muted mb-4">Welcome to the Academy management system. Please sign in to access the student directory and enrollment tools.</p>
+            <a asp-controller="Account" asp-action="Login" class="btn btn-custom-primary btn-lg px-5">
+                <i class="fas fa-sign-in-alt me-2"></i>Staff Login
+            </a>
+        </div>
+    </div>
+}
+
+<style>
+    .fw-800 {
+        font-weight: 800;
+    }
+
+    .x-small {
+        font-size: 0.7rem;
+    }
+
+    .progress {
+        background-color: #f1f5f9;
+        border-radius: 10px;
+    }
+
+    /* Pulse Animation for Status */
+    .pulse-container {
+        width: 10px;
+        height: 10px;
+        position: relative;
+    }
+
+    .pulse-dot {
+        width: 10px;
+        height: 10px;
+        background: #10b981;
+        border-radius: 50%;
+        position: absolute;
+    }
+
+        .pulse-dot::after {
+            content: "";
+            width: 100%;
+            height: 100%;
+            background: #10b981;
+            border-radius: 50%;
+            position: absolute;
+            animation: pulse-ring 1.5s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+        }
+
+    @@keyframes pulse-ring {
+        0% {
+            transform: scale(.33);
+        }
+
+        80%, 100% {
+            opacity: 0;
+        }
+    }
+
+    /* Animated entry for cards */
+    .card-dashboard {
+        animation: slideUp 0.5s ease-out;
+        border-radius: 24px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+        border: 1px solid rgba(0,0,0,0.05);
+        transition: transform 0.3s ease;
+    }
+
+        .card-dashboard:hover {
+            transform: translateY(-5px);
+        }
+
+    @@keyframes slideUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>
