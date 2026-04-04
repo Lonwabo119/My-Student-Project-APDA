@@ -54,13 +54,13 @@ namespace FutureTech_StudentManagement.Controllers
             var adminEmails = new List<string>
             {
                 "njabulolonwabo87@gmail.com",
-                "Sisandaduma673@gmail.com",
+                "sisandaduma673@gmail.com",
                 "vuyanimkhize2005@gmail.com",
                 "nzuzokunene43@gmail.com",
-                "Bntlndlovu@gmail.com",
+                "bntlndlovu@gmail.com",
                 "fanelesibongedhladhla23@gmail.com",
                 "mpurwanamondli@gmail.com",
-                "Dhlaminiandi@gmail.com",
+                "dhlaminiandi@gmail.com",
                 "mdletshenoluthando8@gmail.com",
                 "gumedeaphiwe84@gmail.com"
 
